@@ -1,0 +1,105 @@
+{
+  "schema_version": 2,
+  "target": "SmallDivisorGame",
+  "spec_module": "Challenge",
+  "sources_sha256": "bc6b1c2b898011a757fca952662a8c846659e2b4239887e47da52aba5028a6c5",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "discipline": "pure-math",
+  "open_problems": [],
+  "external_hypotheses": [],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "lean_theorem": "SmallDivisorGame.grundy_r2_eq",
+      "informal_statement": "For every natural number `n >= 4`, the Sprague-Grundy value of the small-divisor subtraction game (`r = 2`, legal divisors `d | n` with `1 <= d` and `d^2 <= n`, i.e., `d <= sqrt(n)`) equals `min(v_2(n), floor(log_4 n) + 1)`, where `v_2(n) = padicValNat 2 n` is the 2-adic valuation of `n` and `floor(log_4 n) = Nat.log 4 n`.",
+      "lean_statement_sha256": "53b0eb65224ba475db527f6b72531881429a6eaf87af396c96e150af11e1dd08",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "grundy_r2_eq_nonvacuous"
+    },
+    {
+      "claim_id": "C2",
+      "lean_theorem": "SmallDivisorGame.grundy_small_values_r2",
+      "informal_statement": "For `r = 2`, the small-heap Sprague-Grundy values are `g_2(0) = 0`, `g_2(1) = 1`, `g_2(2) = 0`, and `g_2(3) = 1`.",
+      "lean_statement_sha256": "ad98f41ea09d6900100678878ba8d58255f1c1992d1f2d0a3c653635fc9cc509",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C3",
+      "lean_theorem": "SmallDivisorGame.grundy_eq_min_padic_log",
+      "informal_statement": "For every natural number `r >= 2` and every `n >= 2^r`, the Sprague-Grundy value of the `d^r <= n` divisor subtraction game equals `min(v_2(n), floor(log_{2^r} n) + 1)`, where `v_2(n) = padicValNat 2 n` and `floor(log_{2^r} n) = Nat.log (2 ^ r) n`.",
+      "lean_statement_sha256": "018b4be69899292edf2621b747369b917498f590d941c50e52a2a8bb32bf95fa",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "grundy_eq_min_padic_log_nonvacuous"
+    },
+    {
+      "claim_id": "C4",
+      "lean_theorem": "SmallDivisorGame.grundy_eq_mod_two_of_lt",
+      "informal_statement": "For every natural number `r >= 2` and every `n < 2^r`, the only legal move from positive `n` is subtracting `d = 1`, so the Sprague-Grundy value equals `n mod 2`.",
+      "lean_statement_sha256": "cc91971d3a19a7f20670a00041d0051e6961f858af6f68fbaf631569ff4b3294",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "grundy_eq_mod_two_of_lt_nonvacuous"
+    },
+    {
+      "claim_id": "C5",
+      "lean_theorem": "SmallDivisorGame.isLosing_iff_grundy_eq_zero",
+      "informal_statement": "For every natural number `r` and every heap size `n`, `n` is a normal-play losing position (`IsLosing r n`) if and only if `grundy r n = 0`.",
+      "lean_statement_sha256": "fd3cf0e43b3bcad094cc6aea5fe6932d228d1284eb5b6ca2c40814512c50b802",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C6",
+      "lean_theorem": "SmallDivisorGame.isLosing_iff_parity",
+      "informal_statement": "For every natural number `r >= 2` and every heap size `n`, `n` is a normal-play losing position (`IsLosing r n`) if and only if either `n < 2^r` and `n` is even, or `n >= 2^r` and `n` is odd.",
+      "lean_statement_sha256": "d94e89e02718d33ff8ff83cfdff9a19250642e338c60ac066bbf2f59b1fe4516",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "isLosing_iff_parity_nonvacuous"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "SmallDivisorGame.IsMove",
+      "kind": "nat_truncating_sub",
+      "justification": "m = n - d with 1 <= d, d | n, d^r <= n. For n = 0 no d qualifies (d^r >= 1 > 0); for n >= 1 a positive divisor satisfies d <= n. So n - d is always the true difference and m < n; truncation is unreachable."
+    },
+    {
+      "declaration": "SmallDivisorGame.grundy",
+      "kind": "nat_truncating_sub",
+      "justification": "grundy r (n - d) is taken only for d in legalDivisors r n, a filter of range (n + 1) with 1 <= d, so 1 <= d <= n and n - d is the true difference, strictly below n. Truncation is unreachable."
+    },
+    {
+      "declaration": "SmallDivisorGame.grundy.eq_def",
+      "kind": "nat_truncating_sub",
+      "justification": "Same subtraction as the grundy definition (the unfolding equation): d ranges over legalDivisors r n, so 1 <= d <= n and no truncation occurs."
+    },
+    {
+      "declaration": "SmallDivisorGame.grundy_eq_min_padic_log",
+      "kind": "junk_value_api",
+      "justification": "Nat.log (2 ^ r) n: junk cases are base <= 1 or n < base. Hypotheses give base 2^r >= 4 and n >= 2^r, so Nat.log is the honest floor log (>= 1). padicValNat 2 0 junk is excluded since n >= 4."
+    },
+    {
+      "declaration": "SmallDivisorGame.grundy_eq_mod_two_of_lt",
+      "kind": "modulo_operator",
+      "justification": "n % 2 is natural-number remainder by the nonzero constant 2, equal to 0 for even n and 1 for odd n, exactly the intended n mod 2. No division-by-zero or negative-operand convention is involved."
+    },
+    {
+      "declaration": "SmallDivisorGame.grundy_r2_eq",
+      "kind": "junk_value_api",
+      "justification": "Nat.log 4 n with n >= 4: base 4 > 1 and n >= 4, so Nat.log 4 n >= 1 is the honest floor base-4 log; padicValNat 2 n with n >= 4 > 0 is the honest 2-adic valuation."
+    }
+  ]
+}

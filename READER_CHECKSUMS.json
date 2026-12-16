@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "files": [
+    {
+      "path": "README.md",
+      "source_sha256": "b58d816ea1170ff342f916d6f33a305387458b5e6a8555598fdc324cbee0f7e8",
+      "source_lines": 81,
+      "reader_sha256": "a4d2dd1b30523193f50efd4e24cbef478c9bfb51128e170cba160b4e47eb501c",
+      "reader_lines": 83,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "SmallDivisorGame/fidelity.json",
+      "source_sha256": "ee04b3fdf24d143d077da2c5882e888d5d9d3b321900d1d68f7705b061bb35d0",
+      "source_lines": 158,
+      "reader_sha256": "14bcff9421203c6a5a8509198fb2298e5bac712771f7308584639b23aa68e084",
+      "reader_lines": 105,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "SmallDivisorGame/receipt.json",
+      "source_sha256": "ce37dbba91906b834b75099163bc8c3ba9b9e63e91eb4f2ff8cc85f9bbcd9b17",
+      "source_lines": 998,
+      "reader_sha256": "48c0a8dacd0a98b5801aaf6b5a5714defc8815384798bab1e0b2757281122133",
+      "reader_lines": 851,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "e4d7671a45b3907e819c254f56bce2eecb462cd003831388cc97150607faaf47",
+      "source_lines": 271,
+      "reader_sha256": "56c065e60a099143bca347aaaa26f1c3efe390d51ef276d51862b72bf7a66be3",
+      "reader_lines": 271,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

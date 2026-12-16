@@ -1,0 +1,851 @@
+{
+  "status": "PASS",
+  "verify_file": "SmallDivisorGame/Verify.lean",
+  "declarations_verified": 22,
+  "axioms_stdout_sha256": "9561d6338044ec1a5ae5257dbcea0beff8ff1a591582955cd084276653e59d92",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 45,
+      "kind": "nat_truncating_sub",
+      "declaration": "SmallDivisorGame.IsMove",
+      "snippet": "∃ d : ℕ, 1 ≤ d ∧ d ∣ n ∧ d ^ r ≤ n ∧ m = n - d",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 35,
+      "kind": "nat_truncating_sub",
+      "declaration": "SmallDivisorGame.grundy",
+      "snippet": "mex ((legalDivisors r n).attach.map fun ⟨d, _hd⟩ => grundy r (n - d))",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "nat_truncating_sub",
+      "declaration": "SmallDivisorGame.grundy.eq_def",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 68,
+      "kind": "junk_value_api",
+      "declaration": "SmallDivisorGame.grundy_eq_min_padic_log",
+      "api": "Nat.log",
+      "snippet": "grundy r n = min (padicValNat 2 n) (Nat.log (2 ^ r) n + 1)",
+      "details": [
+        "Nat.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "SmallDivisorGame.grundy_eq_mod_two_of_lt",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 62,
+      "kind": "junk_value_api",
+      "declaration": "SmallDivisorGame.grundy_r2_eq",
+      "api": "Nat.log",
+      "snippet": "grundy 2 n = min (padicValNat 2 n) (Nat.log 4 n + 1)",
+      "details": [
+        "Nat.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 6,
+    "exact_lean_claims": 6,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 6,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "SmallDivisorGame.mexAux_ge": "∀ (s : List Nat) (m fuel : Nat), instLENat.le m (SmallDivisorGame.mexAux s m fuel)",
+      "SmallDivisorGame.mexAux_lt_mem": "∀ (s : List Nat) (m fuel x : Nat),   instLENat.le m x → instLTNat.lt x (SmallDivisorGame.mexAux s m fuel) → List.instMembership.mem s x",
+      "SmallDivisorGame.mexAux_not_mem": "∀ (s : List Nat) (m fuel : Nat),   instLTNat.lt (List.filter (fun y => (m.decLe y).decide (instLENat.le m y)) s).length fuel →     Not (List.instMembership.mem s (SmallDivisorGame.mexAux s m fuel))",
+      "SmallDivisorGame.mex_not_mem": "∀ (s : List Nat), Not (List.instMembership.mem s (SmallDivisorGame.mex s))",
+      "SmallDivisorGame.lt_mex_mem": "∀ (s : List Nat) {x : Nat}, instLTNat.lt x (SmallDivisorGame.mex s) → List.instMembership.mem s x",
+      "SmallDivisorGame.mex_eq_of_forall_lt_of_not_mem": "∀ (s : List Nat) (k : Nat),   (∀ (t : Nat), instLTNat.lt t k → List.instMembership.mem s t) →     Not (List.instMembership.mem s k) → Eq (SmallDivisorGame.mex s) k",
+      "SmallDivisorGame.mex_eq_zero_iff": "∀ (s : List Nat), Iff (Eq (SmallDivisorGame.mex s) 0) (Not (List.instMembership.mem s 0))",
+      "SmallDivisorGame.mem_legalDivisors_iff": "∀ {r n d : Nat},   Iff (List.instMembership.mem (SmallDivisorGame.legalDivisors r n) d)     (And (instLENat.le 1 d) (And (Nat.instDvd.dvd d n) (instLENat.le (instHPow.hPow d r) n)))",
+      "SmallDivisorGame.grundy_eq_mex_map": "∀ (r n : Nat),   Eq (SmallDivisorGame.grundy r n)     (SmallDivisorGame.mex       (List.map (fun d => SmallDivisorGame.grundy r (instHSub.hSub n d)) (SmallDivisorGame.legalDivisors r n)))",
+      "SmallDivisorGame.grundy_zero": "∀ (r : Nat), Eq (SmallDivisorGame.grundy r 0) 0",
+      "SmallDivisorGame.grundy_two_pow": "∀ (r : Nat), instLENat.le 2 r → Eq (SmallDivisorGame.grundy r (instHPow.hPow 2 r)) 2",
+      "SmallDivisorGame.sub_ge_two_pow_of_gt": "∀ {r n d : Nat},   instLENat.le 2 r →     instLTNat.lt (instHPow.hPow 2 r) n →       instLENat.le 1 d →         Nat.instDvd.dvd d n → instLENat.le (instHPow.hPow d r) n → instLENat.le (instHPow.hPow 2 r) (instHSub.hSub n d)",
+      "SmallDivisorGame.padicValNat_two_sub_eq_of_lt": "∀ {n d : Nat},   instLTNat.lt 0 d →     instLTNat.lt d n →       instLTNat.lt (padicValNat 2 d) (padicValNat 2 n) → Eq (padicValNat 2 (instHSub.hSub n d)) (padicValNat 2 d)",
+      "SmallDivisorGame.padicValNat_two_sub_gt_of_eq": "∀ {n d : Nat},   instLTNat.lt 0 d →     instLTNat.lt d n →       Eq (padicValNat 2 d) (padicValNat 2 n) →         instLENat.le (instHAdd.hAdd (padicValNat 2 n) 1) (padicValNat 2 (instHSub.hSub n d))",
+      "SmallDivisorGame.sub_ge_pow_log_of_eq_val": "∀ {r n d : Nat},   instLENat.le 2 r →     instLTNat.lt (instHPow.hPow 2 r) n →       instLENat.le 1 d →         Nat.instDvd.dvd d n →           instLENat.le (instHPow.hPow d r) n →             Eq (padicValNat 2 d) (padicValNat 2 n) →               instLENat.le (instHPow.hPow (instHPow.hPow 2 r) (padicValNat 2 n)) (instHSub.hSub n d)",
+      "SmallDivisorGame.sub_two_pow_ge_pow_pred": "∀ {r n t : Nat},   instLENat.le 2 r →     instLENat.le 1 t →       instLTNat.lt t (padicValNat 2 n) →         instLENat.le t (Nat.log (instHPow.hPow 2 r) n) →           instLENat.le (instHPow.hPow (instHPow.hPow 2 r) (instHSub.hSub t 1)) (instHSub.hSub n (instHPow.hPow 2 t))",
+      "SmallDivisorGame.grundy_r2_eq": "∀ (n : Nat),   instLENat.le 4 n → Eq (SmallDivisorGame.grundy 2 n) (instMinNat.min (padicValNat 2 n) (instHAdd.hAdd (Nat.log 4 n) 1))",
+      "SmallDivisorGame.grundy_small_values_r2": "And (Eq (SmallDivisorGame.grundy 2 0) 0)   (And (Eq (SmallDivisorGame.grundy 2 1) 1)     (And (Eq (SmallDivisorGame.grundy 2 2) 0) (Eq (SmallDivisorGame.grundy 2 3) 1)))",
+      "SmallDivisorGame.grundy_eq_min_padic_log": "∀ (r n : Nat),   instLENat.le 2 r →     instLENat.le (instHPow.hPow 2 r) n →       Eq (SmallDivisorGame.grundy r n)         (instMinNat.min (padicValNat 2 n) (instHAdd.hAdd (Nat.log (instHPow.hPow 2 r) n) 1))",
+      "SmallDivisorGame.grundy_eq_mod_two_of_lt": "∀ (r n : Nat),   instLENat.le 2 r → instLTNat.lt n (instHPow.hPow 2 r) → Eq (SmallDivisorGame.grundy r n) (instHMod.hMod n 2)",
+      "SmallDivisorGame.isLosing_iff_grundy_eq_zero": "∀ (r n : Nat), Iff (SmallDivisorGame.IsLosing r n) (Eq (SmallDivisorGame.grundy r n) 0)",
+      "SmallDivisorGame.isLosing_iff_parity": "∀ (r n : Nat),   instLENat.le 2 r →     Iff (SmallDivisorGame.IsLosing r n)       (Or (And (instLTNat.lt n (instHPow.hPow 2 r)) (Even n)) (And (instLENat.le (instHPow.hPow 2 r) n) (Odd n)))"
+    },
+    "verify_axiom_queries_count": 22,
+    "trusted_definition_surface": [
+      "SmallDivisorGame.IsLosing (SmallDivisorGame.Defs)",
+      "SmallDivisorGame.IsMove (SmallDivisorGame.Defs)",
+      "SmallDivisorGame.IsWinning (SmallDivisorGame.Defs)",
+      "SmallDivisorGame.IsWinning._proof_1 (SmallDivisorGame.Defs)",
+      "SmallDivisorGame.grundy (SmallDivisorGame.Defs)",
+      "SmallDivisorGame.grundy._proof_1 (SmallDivisorGame.Defs)",
+      "SmallDivisorGame.grundy.match_1 (SmallDivisorGame.Defs)",
+      "SmallDivisorGame.legalDivisors (SmallDivisorGame.Defs)",
+      "SmallDivisorGame.mex (SmallDivisorGame.Defs)",
+      "SmallDivisorGame.mexAux (SmallDivisorGame.Defs)",
+      "SmallDivisorGame.mexAux._f (SmallDivisorGame.Defs)",
+      "SmallDivisorGame.mexAux.match_1 (SmallDivisorGame.Defs)"
+    ],
+    "custom_definition_count": 12,
+    "spec_comparator_checked": 16,
+    "spec_comparator_theorems_checked": 6,
+    "spec_comparator_definitions_checked": 10,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "SmallDivisorGame.grundy_r2_eq": "∀ (n : ℕ), 4 ≤ n → SmallDivisorGame.grundy 2 n = min (padicValNat 2 n) (Nat.log 4 n + 1)",
+      "SmallDivisorGame.grundy_small_values_r2": "SmallDivisorGame.grundy 2 0 = 0 ∧ SmallDivisorGame.grundy 2 1 = 1 ∧ SmallDivisorGame.grundy 2 2 = 0 ∧ SmallDivisorGame.grundy 2 3 = 1",
+      "SmallDivisorGame.grundy_eq_min_padic_log": "∀ (r n : ℕ), 2 ≤ r → 2 ^ r ≤ n → SmallDivisorGame.grundy r n = min (padicValNat 2 n) (Nat.log (2 ^ r) n + 1)",
+      "SmallDivisorGame.grundy_eq_mod_two_of_lt": "∀ (r n : ℕ), 2 ≤ r → n < 2 ^ r → SmallDivisorGame.grundy r n = n % 2",
+      "SmallDivisorGame.isLosing_iff_grundy_eq_zero": "∀ (r n : ℕ), SmallDivisorGame.IsLosing r n ↔ SmallDivisorGame.grundy r n = 0",
+      "SmallDivisorGame.isLosing_iff_parity": "∀ (r n : ℕ), 2 ≤ r → (SmallDivisorGame.IsLosing r n ↔ n < 2 ^ r ∧ Even n ∨ 2 ^ r ≤ n ∧ Odd n)"
+    },
+    "statement_sha256": {
+      "SmallDivisorGame.grundy_r2_eq": "53b0eb65224ba475db527f6b72531881429a6eaf87af396c96e150af11e1dd08",
+      "SmallDivisorGame.grundy_small_values_r2": "ad98f41ea09d6900100678878ba8d58255f1c1992d1f2d0a3c653635fc9cc509",
+      "SmallDivisorGame.grundy_eq_min_padic_log": "018b4be69899292edf2621b747369b917498f590d941c50e52a2a8bb32bf95fa",
+      "SmallDivisorGame.grundy_eq_mod_two_of_lt": "cc91971d3a19a7f20670a00041d0051e6961f858af6f68fbaf631569ff4b3294",
+      "SmallDivisorGame.isLosing_iff_grundy_eq_zero": "fd3cf0e43b3bcad094cc6aea5fe6932d228d1284eb5b6ca2c40814512c50b802",
+      "SmallDivisorGame.isLosing_iff_parity": "d94e89e02718d33ff8ff83cfdff9a19250642e338c60ac066bbf2f59b1fe4516"
+    },
+    "binders": {
+      "SmallDivisorGame.grundy_r2_eq": 2,
+      "SmallDivisorGame.grundy_small_values_r2": 0,
+      "SmallDivisorGame.grundy_eq_min_padic_log": 4,
+      "SmallDivisorGame.grundy_eq_mod_two_of_lt": 4,
+      "SmallDivisorGame.isLosing_iff_grundy_eq_zero": 2,
+      "SmallDivisorGame.isLosing_iff_parity": 3
+    },
+    "witness_coverage": {
+      "SmallDivisorGame.grundy_r2_eq": "required",
+      "SmallDivisorGame.grundy_small_values_r2": "inapplicable",
+      "SmallDivisorGame.grundy_eq_min_padic_log": "required",
+      "SmallDivisorGame.grundy_eq_mod_two_of_lt": "required",
+      "SmallDivisorGame.isLosing_iff_grundy_eq_zero": "inapplicable",
+      "SmallDivisorGame.isLosing_iff_parity": "required"
+    },
+    "nonvacuity": {
+      "SmallDivisorGame.grundy_r2_eq": "∃ (n : ℕ) (_ : 4 ≤ n), True",
+      "SmallDivisorGame.grundy_small_values_r2": "True",
+      "SmallDivisorGame.grundy_eq_min_padic_log": "∃ (r : ℕ) (n : ℕ) (_ : 2 ≤ r) (_ : 2 ^ r ≤ n), True",
+      "SmallDivisorGame.grundy_eq_mod_two_of_lt": "∃ (r : ℕ) (n : ℕ) (_ : 2 ≤ r) (_ : n < 2 ^ r), True",
+      "SmallDivisorGame.isLosing_iff_grundy_eq_zero": "∃ (r : ℕ) (n : ℕ), True",
+      "SmallDivisorGame.isLosing_iff_parity": "∃ (r : ℕ) (n : ℕ) (_ : 2 ≤ r), True"
+    },
+    "witnesses": {
+      "SmallDivisorGame.grundy_eq_min_padic_log": [
+        "SmallDivisorGame.grundy_eq_min_padic_log_nonvacuous"
+      ],
+      "SmallDivisorGame.grundy_eq_mod_two_of_lt": [
+        "SmallDivisorGame.grundy_eq_mod_two_of_lt_nonvacuous"
+      ],
+      "SmallDivisorGame.grundy_r2_eq": [
+        "SmallDivisorGame.grundy_r2_eq_nonvacuous"
+      ],
+      "SmallDivisorGame.grundy_small_values_r2": [],
+      "SmallDivisorGame.isLosing_iff_grundy_eq_zero": [],
+      "SmallDivisorGame.isLosing_iff_parity": [
+        "SmallDivisorGame.isLosing_iff_parity_nonvacuous"
+      ]
+    },
+    "surface": [
+      "SmallDivisorGame.grundy",
+      "SmallDivisorGame.legalDivisors",
+      "SmallDivisorGame.mex",
+      "SmallDivisorGame.mexAux",
+      "SmallDivisorGame.IsLosing",
+      "SmallDivisorGame.IsWinning",
+      "SmallDivisorGame.IsMove"
+    ],
+    "domain_model_surface": [
+      "SmallDivisorGame.grundy",
+      "SmallDivisorGame.legalDivisors",
+      "SmallDivisorGame.mex",
+      "SmallDivisorGame.mexAux",
+      "SmallDivisorGame.IsLosing",
+      "SmallDivisorGame.IsWinning",
+      "SmallDivisorGame.IsMove"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SmallDivisorGame.IsMove",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SmallDivisorGame.grundy",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SmallDivisorGame.grundy.eq_def",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "SmallDivisorGame.grundy_eq_min_padic_log",
+        "details": [
+          "Nat.log"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "SmallDivisorGame.grundy_eq_mod_two_of_lt",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "SmallDivisorGame.grundy_r2_eq",
+        "details": [
+          "Nat.log"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorGame.sub_ge_pow_log_of_eq_val_nonvacuous",
+        "statement": "∃ (r : ℕ) (n : ℕ) (d : ℕ) (_ : 2 ≤ r) (_ : 2 ^ r < n) (_ : 1 ≤ d) (_ : d ∣ n) (_ : d ^ r ≤ n) (_ : padicValNat 2 d = padicValNat 2 n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorGame.grundy_eq_mod_two_of_lt_nonvacuous",
+        "statement": "∃ (r : ℕ) (n : ℕ) (_ : 2 ≤ r) (_ : n < 2 ^ r), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorGame.IsMove"
+        ],
+        "name": "SmallDivisorGame.sanity_IsMove_pos",
+        "statement": "SmallDivisorGame.IsMove 2 4 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorGame.grundy_eq_min_padic_log_nonvacuous",
+        "statement": "∃ (r : ℕ) (n : ℕ) (_ : 2 ≤ r) (_ : 2 ^ r ≤ n), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorGame.grundy_r2_eq_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 4 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorGame.padicValNat_two_sub_eq_of_lt_nonvacuous",
+        "statement": "∃ (n : ℕ) (d : ℕ) (_ : 0 < d) (_ : d < n) (_ : padicValNat 2 d < padicValNat 2 n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorGame.grundy"
+        ],
+        "name": "SmallDivisorGame.sanity_grundy_neg",
+        "statement": "SmallDivisorGame.grundy 2 16 ≠ 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorGame.mexAux"
+        ],
+        "name": "SmallDivisorGame.sanity_mexAux_pos",
+        "statement": "SmallDivisorGame.mexAux [0, 1] 0 3 = 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorGame.isLosing_iff_parity_nonvacuous",
+        "statement": "∃ (r : ℕ) (x : ℕ) (_ : 2 ≤ r), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorGame.grundy"
+        ],
+        "name": "SmallDivisorGame.sanity_grundy_pos",
+        "statement": "SmallDivisorGame.grundy 2 16 = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorGame.IsLosing"
+        ],
+        "name": "SmallDivisorGame.sanity_IsLosing_neg",
+        "statement": "¬SmallDivisorGame.IsLosing 2 4"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorGame.legalDivisors"
+        ],
+        "name": "SmallDivisorGame.sanity_legalDivisors_pos",
+        "statement": "SmallDivisorGame.legalDivisors 2 16 = [1, 2, 4]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorGame.isLosing_iff_grundy_eq_zero_nonvacuous",
+        "statement": "∃ (x : ℕ) (x : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorGame.IsLosing"
+        ],
+        "name": "SmallDivisorGame.sanity_IsLosing_pos",
+        "statement": "SmallDivisorGame.IsLosing 2 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorGame.mex_eq_of_forall_lt_of_not_mem_nonvacuous",
+        "statement": "∃ (s : List ℕ) (k : ℕ) (_ : ∀ t < k, t ∈ s) (_ : k ∉ s), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorGame.grundy_two_pow_nonvacuous",
+        "statement": "∃ (r : ℕ) (_ : 2 ≤ r), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorGame.IsWinning"
+        ],
+        "name": "SmallDivisorGame.sanity_IsWinning_pos",
+        "statement": "SmallDivisorGame.IsWinning 2 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorGame.IsWinning"
+        ],
+        "name": "SmallDivisorGame.sanity_IsWinning_neg",
+        "statement": "¬SmallDivisorGame.IsWinning 2 5"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorGame.grundy_eq_mex_map_nonvacuous",
+        "statement": "∃ (x : ℕ) (x : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SmallDivisorGame.mex"
+        ],
+        "name": "SmallDivisorGame.sanity_mex_pos",
+        "statement": "SmallDivisorGame.mex [0, 2, 1] = 3"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorGame.legalDivisors"
+        ],
+        "name": "SmallDivisorGame.sanity_legalDivisors_neg",
+        "statement": "SmallDivisorGame.legalDivisors 2 16 ≠ [1, 2, 4, 8]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorGame.IsMove"
+        ],
+        "name": "SmallDivisorGame.sanity_IsMove_neg",
+        "statement": "¬SmallDivisorGame.IsMove 2 4 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorGame.sub_ge_two_pow_of_gt_nonvacuous",
+        "statement": "∃ (r : ℕ) (n : ℕ) (d : ℕ) (_ : 2 ≤ r) (_ : 2 ^ r < n) (_ : 1 ≤ d) (_ : d ∣ n) (_ : d ^ r ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorGame.mexAux"
+        ],
+        "name": "SmallDivisorGame.sanity_mexAux_neg",
+        "statement": "SmallDivisorGame.mexAux [0, 1] 0 3 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SmallDivisorGame.mex"
+        ],
+        "name": "SmallDivisorGame.sanity_mex_neg",
+        "statement": "SmallDivisorGame.mex [0, 2, 1] ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorGame.padicValNat_two_sub_gt_of_eq_nonvacuous",
+        "statement": "∃ (n : ℕ) (d : ℕ) (_ : 0 < d) (_ : d < n) (_ : padicValNat 2 d = padicValNat 2 n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SmallDivisorGame.sub_two_pow_ge_pow_pred_nonvacuous",
+        "statement": "∃ (r : ℕ) (n : ℕ) (t : ℕ) (_ : 2 ≤ r) (_ : 1 ≤ t) (_ : t < padicValNat 2 n) (_ : t ≤ Nat.log (2 ^ r) n), True"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "SmallDivisorGame.sanity_IsLosing_pos",
+        "SmallDivisorGame.sanity_IsMove_pos",
+        "SmallDivisorGame.sanity_IsWinning_pos",
+        "SmallDivisorGame.sanity_grundy_pos",
+        "SmallDivisorGame.sanity_legalDivisors_pos",
+        "SmallDivisorGame.sanity_mexAux_pos",
+        "SmallDivisorGame.sanity_mex_pos"
+      ],
+      "negative": [
+        "SmallDivisorGame.sanity_IsLosing_neg",
+        "SmallDivisorGame.sanity_IsMove_neg",
+        "SmallDivisorGame.sanity_IsWinning_neg",
+        "SmallDivisorGame.sanity_grundy_neg",
+        "SmallDivisorGame.sanity_legalDivisors_neg",
+        "SmallDivisorGame.sanity_mexAux_neg",
+        "SmallDivisorGame.sanity_mex_neg"
+      ]
+    }
+  },
+  "target": "SmallDivisorGame",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "SmallDivisorGame/Sanity.lean",
+  "source_files": 6,
+  "sources_sha256": "bc6b1c2b898011a757fca952662a8c846659e2b4239887e47da52aba5028a6c5",
+  "per_file_sha256": {
+    "SmallDivisorGame.lean": "e00a479198d836449b63f8625246ba05e4d35a5dc339cfc9208c25976520cf42",
+    "SmallDivisorGame/Defs.lean": "6885241551b7e897bd8bcb1524c069fac35326f4bdaa423c6a1afa95b264c90a",
+    "SmallDivisorGame/Grundy.lean": "12f5b43c16a0b3fed67c7b9df92c38b10eebd0c00e582fd1bc669a0974172ec0",
+    "SmallDivisorGame/Mex.lean": "57d8ef7930eb62240b20d8ca5518184e7cf9f11b7268c8d5a1804fb576db58fd",
+    "SmallDivisorGame/Sanity.lean": "4bffd7507d6936b9356aaa097b43a1a6c212e6dccf422c89fdea361838d2c3f6",
+    "SmallDivisorGame/Verify.lean": "6984c89c5ecd12c8f24c4933b7f33f1d86f5e4d2850f838d2fd439df33b58a7d"
+  },
+  "inputs_sha256": {
+    "SmallDivisorGame/Verify.lean": "6984c89c5ecd12c8f24c4933b7f33f1d86f5e4d2850f838d2fd439df33b58a7d",
+    "SmallDivisorGame.lean": "e00a479198d836449b63f8625246ba05e4d35a5dc339cfc9208c25976520cf42",
+    "SmallDivisorGame/Defs.lean": "6885241551b7e897bd8bcb1524c069fac35326f4bdaa423c6a1afa95b264c90a",
+    "SmallDivisorGame/Grundy.lean": "12f5b43c16a0b3fed67c7b9df92c38b10eebd0c00e582fd1bc669a0974172ec0",
+    "SmallDivisorGame/Mex.lean": "57d8ef7930eb62240b20d8ca5518184e7cf9f11b7268c8d5a1804fb576db58fd",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "a95f953f308824fdb109d457d6eae5e454e57bfa2f10199b70f8e4daf4d3106f"
+  },
+  "per_file_code_signatures": {
+    "SmallDivisorGame.lean": {
+      "code_sha256": "267ff4a3bed97825a848389dde89e094c371d379a838e79ba1c603cf2905b4c2",
+      "code_lines": 4,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SmallDivisorGame/Defs.lean": {
+      "code_sha256": "eaab2ad23731f4d7e654853c1e46ed6eba93098361c5d573640c123b4f51c327",
+      "code_lines": 33,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SmallDivisorGame/Grundy.lean": {
+      "code_sha256": "73f70f2873ecd4e6c476712f7a29db063abd88d4876da3443a32c0ff6d546f2a",
+      "code_lines": 506,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SmallDivisorGame/Mex.lean": {
+      "code_sha256": "23f14255f77536d6ea276963e1d090761359d2ca1df758024366a703099bdba3",
+      "code_lines": 100,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SmallDivisorGame/Sanity.lean": {
+      "code_sha256": "59a2b371716946bbf96e87a9513180d421a271984a804fc3bb895ea95e947416",
+      "code_lines": 98,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          56,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SmallDivisorGame/Verify.lean": {
+      "code_sha256": "a7f9d94b4b6a568353b97696b69fd779e8e6392a8f586f1e7d93027e3f1071a2",
+      "code_lines": 24,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "a95f953f308824fdb109d457d6eae5e454e57bfa2f10199b70f8e4daf4d3106f",
+    "lakefile.toml": "a44b6bc91e5b739f8f64ffd9e87791b39a3088a84a20770b5c81a6ced087afb4"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "SmallDivisorGame.sub_ge_pow_log_of_eq_val_nonvacuous",
+      "SmallDivisorGame.grundy_eq_mod_two_of_lt_nonvacuous",
+      "SmallDivisorGame.sanity_IsMove_pos",
+      "SmallDivisorGame.grundy_eq_min_padic_log_nonvacuous",
+      "SmallDivisorGame.grundy_r2_eq_nonvacuous",
+      "SmallDivisorGame.padicValNat_two_sub_eq_of_lt_nonvacuous",
+      "SmallDivisorGame.sanity_grundy_neg",
+      "SmallDivisorGame.sanity_mexAux_pos",
+      "SmallDivisorGame.isLosing_iff_parity_nonvacuous",
+      "SmallDivisorGame.sanity_grundy_pos",
+      "SmallDivisorGame.sanity_IsLosing_neg",
+      "SmallDivisorGame.sanity_legalDivisors_pos",
+      "SmallDivisorGame.isLosing_iff_grundy_eq_zero_nonvacuous",
+      "SmallDivisorGame.sanity_IsLosing_pos",
+      "SmallDivisorGame.mex_eq_of_forall_lt_of_not_mem_nonvacuous",
+      "SmallDivisorGame.grundy_two_pow_nonvacuous",
+      "SmallDivisorGame.sanity_IsWinning_pos",
+      "SmallDivisorGame.sanity_IsWinning_neg",
+      "SmallDivisorGame.grundy_eq_mex_map_nonvacuous",
+      "SmallDivisorGame.sanity_mex_pos",
+      "SmallDivisorGame.sanity_legalDivisors_neg",
+      "SmallDivisorGame.sanity_IsMove_neg",
+      "SmallDivisorGame.sub_ge_two_pow_of_gt_nonvacuous",
+      "SmallDivisorGame.sanity_mexAux_neg",
+      "SmallDivisorGame.sanity_mex_neg",
+      "SmallDivisorGame.padicValNat_two_sub_gt_of_eq_nonvacuous",
+      "SmallDivisorGame.sub_two_pow_ge_pow_pred_nonvacuous"
+    ],
+    "nonvacuous_witnesses": 4,
+    "positive_tests": 7,
+    "negative_tests": 7,
+    "errors": []
+  }
+}

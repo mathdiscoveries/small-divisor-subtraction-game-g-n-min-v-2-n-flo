@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it as below. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+title: "SmallDivisorGame: Lean 4 Formalization of the Small-Divisor Subtraction Game (r >= 2)"
+type: software
+authors:
+  - family-names: Hughes
+    given-names: Tyler B.
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+license: Apache-2.0
+url: "https://mathdiscoveries.org/results/small-divisor-subtraction-game-g-n-min-v-2-n-flo"
+abstract: >-
+  Pure-kernel Lean 4 + Mathlib formalization (zero sorry in Solution.lean and
+  the proved library while Challenge.lean intentionally holds 6 Palomar
+  Comparator sorry placeholders, zero native_decide, standard axioms only)
+  proving 2 general value theorems, 2 corollaries (including the r = 2
+  specialization), and 2 supporting propositions (6 of 6 compared theorems;
+  14 of 14 tracked normal-play statements in the companion paper with
+  supplementary remarks outside the Lean denominator) for the one-heap
+  small-divisor subtraction game (moves n -> n - d with d | n, 1 <= d,
+  d^r <= n) for all r >= 2: g_r(n) = min(v_2(n), floor(log_{2^r} n) + 1) for
+  n >= 2^r, g_r(n) = n mod 2 for n < 2^r, the normal-play equivalence, and the
+  complete P-position classification. Generated and checked by AI systems. No
+  human mathematician has yet refereed the proof.

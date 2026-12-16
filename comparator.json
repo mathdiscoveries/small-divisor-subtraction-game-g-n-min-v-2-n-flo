@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SmallDivisorGame.grundy_r2_eq",
+    "SmallDivisorGame.grundy_small_values_r2",
+    "SmallDivisorGame.grundy_eq_min_padic_log",
+    "SmallDivisorGame.grundy_eq_mod_two_of_lt",
+    "SmallDivisorGame.isLosing_iff_grundy_eq_zero",
+    "SmallDivisorGame.isLosing_iff_parity"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

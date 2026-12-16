@@ -1,0 +1,48 @@
+{
+  "title": "SmallDivisorGame: Lean 4 Formalization of the Small-Divisor Subtraction Game (r >= 2)",
+  "upload_type": "software",
+  "description": "Pure-kernel Lean 4 + Mathlib formalization of the one-heap normal-play small-divisor subtraction game parameterized by exponent r >= 2 (moves n -> n - d with d | n, 1 <= d, d^r <= n). Proves 2 general value theorems, 2 corollaries (including the r = 2 specialization), and 2 supporting propositions (6 of 6 compared theorems; 14 of 14 tracked normal-play statements in the companion paper with supplementary remarks outside the Lean denominator; zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 6 Palomar Comparator sorry placeholders, zero native_decide, standard axioms only): g_r(n) = min(v_2(n), floor(log_{2^r} n) + 1) for all r >= 2 and n >= 2^r, g_r(n) = n mod 2 for n < 2^r, the complete P-position classification, the r = 2 specialization for n >= 4, the small values g_2(0..3) = 0, 1, 0, 1, and the normal-play equivalence IsLosing r n <-> grundy r n = 0. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/small-divisor-subtraction-game-g-n-min-v-2-n-flo",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "combinatorial game theory",
+    "Sprague-Grundy",
+    "subtraction game",
+    "2-adic valuation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/small-divisor-subtraction-game-g-n-min-v-2-n-flo",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.47443/dml.2023.154",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-031-52969-6_33",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/gsm/146",
+      "relation": "references",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.dam.2017.12.006",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}

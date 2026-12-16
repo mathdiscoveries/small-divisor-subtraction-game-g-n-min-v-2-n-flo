@@ -1,0 +1,148 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "SmallDivisorGame.IsLosing",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (r n : ℕ) => ¬SmallDivisorGame.IsWinning r n"
+    },
+    {
+      "kind": "def",
+      "name": "SmallDivisorGame.IsMove",
+      "type": "ℕ → ℕ → ℕ → Prop",
+      "value": "fun (r n m : ℕ) => ∃ (d : ℕ), 1 ≤ d ∧ d ∣ n ∧ d ^ r ≤ n ∧ m = n - d"
+    },
+    {
+      "equations": [
+        {
+          "name": "SmallDivisorGame.IsWinning.eq_1",
+          "statement": "∀ (r n : ℕ), SmallDivisorGame.IsWinning r n = ∃ (m : ℕ) (_ : SmallDivisorGame.IsMove r n m), ¬SmallDivisorGame.IsWinning r m"
+        }
+      ],
+      "kind": "def",
+      "name": "SmallDivisorGame.IsWinning",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (r : ℕ) =>\n  WellFounded.Nat.fix (fun (x : ℕ) => x)\n    fun (n : ℕ) (a : (y : ℕ) → InvImage (fun (x1 x2 : ℕ) => x1 < x2) (fun (x : ℕ) => x) y n → Prop) =>\n    ∃ (m : ℕ) (_hm : SmallDivisorGame.IsMove r n m), ¬a m ⋯"
+    },
+    {
+      "equations": [
+        {
+          "name": "SmallDivisorGame.grundy.eq_1",
+          "statement": "∀ (r n : ℕ),\n  SmallDivisorGame.grundy r n =\n    SmallDivisorGame.mex\n      (List.map\n        (fun (x : { x : ℕ // x ∈ SmallDivisorGame.legalDivisors r n }) =>\n          match x with\n          | ⟨d, _hd⟩ => SmallDivisorGame.grundy r (n - d))\n        (SmallDivisorGame.legalDivisors r n).attach)"
+        }
+      ],
+      "kind": "def",
+      "name": "SmallDivisorGame.grundy",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (r : ℕ) =>\n  WellFounded.Nat.fix (fun (x : ℕ) => x)\n    fun (n : ℕ) (a : (y : ℕ) → InvImage (fun (x1 x2 : ℕ) => x1 < x2) (fun (x : ℕ) => x) y n → ℕ) =>\n    SmallDivisorGame.mex\n      (List.map\n        (fun (x : { x : ℕ // x ∈ SmallDivisorGame.legalDivisors r n }) =>\n          match x with\n          | ⟨d, _hd⟩ => a (n - d) ⋯)\n        (SmallDivisorGame.legalDivisors r n).attach)"
+    },
+    {
+      "kind": "def",
+      "name": "SmallDivisorGame.legalDivisors",
+      "type": "ℕ → ℕ → List ℕ",
+      "value": "fun (r n : ℕ) => List.filter (fun (d : ℕ) => decide (1 ≤ d ∧ d ∣ n ∧ d ^ r ≤ n)) (List.range (n + 1))"
+    },
+    {
+      "kind": "def",
+      "name": "SmallDivisorGame.mex",
+      "type": "List ℕ → ℕ",
+      "value": "fun (s : List ℕ) => SmallDivisorGame.mexAux s 0 (s.length + 1)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SmallDivisorGame.mexAux.eq_1",
+          "statement": "∀ (s : List ℕ) (m : ℕ), SmallDivisorGame.mexAux s m 0 = m"
+        },
+        {
+          "name": "SmallDivisorGame.mexAux.eq_2",
+          "statement": "∀ (s : List ℕ) (m fuel : ℕ), SmallDivisorGame.mexAux s m fuel.succ = if m ∈ s then SmallDivisorGame.mexAux s (m + 1) fuel else m"
+        }
+      ],
+      "kind": "def",
+      "name": "SmallDivisorGame.mexAux",
+      "type": "List ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (s : List ℕ) (m x : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ) x (SmallDivisorGame.mexAux._f s) m"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SmallDivisorGame.IsMove",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SmallDivisorGame.grundy",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SmallDivisorGame.grundy.eq_def",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SmallDivisorGame.grundy_eq_min_padic_log",
+      "details": [
+        "Nat.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SmallDivisorGame.grundy_eq_mod_two_of_lt",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SmallDivisorGame.grundy_r2_eq",
+      "details": [
+        "Nat.log"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "SmallDivisorGame.grundy_eq_min_padic_log",
+      "statement": "∀ (r n : ℕ), 2 ≤ r → 2 ^ r ≤ n → SmallDivisorGame.grundy r n = min (padicValNat 2 n) (Nat.log (2 ^ r) n + 1)",
+      "statement_sha256": "018b4be69899292edf2621b747369b917498f590d941c50e52a2a8bb32bf95fa"
+    },
+    {
+      "name": "SmallDivisorGame.grundy_eq_mod_two_of_lt",
+      "statement": "∀ (r n : ℕ), 2 ≤ r → n < 2 ^ r → SmallDivisorGame.grundy r n = n % 2",
+      "statement_sha256": "cc91971d3a19a7f20670a00041d0051e6961f858af6f68fbaf631569ff4b3294"
+    },
+    {
+      "name": "SmallDivisorGame.grundy_r2_eq",
+      "statement": "∀ (n : ℕ), 4 ≤ n → SmallDivisorGame.grundy 2 n = min (padicValNat 2 n) (Nat.log 4 n + 1)",
+      "statement_sha256": "53b0eb65224ba475db527f6b72531881429a6eaf87af396c96e150af11e1dd08"
+    },
+    {
+      "name": "SmallDivisorGame.grundy_small_values_r2",
+      "statement": "SmallDivisorGame.grundy 2 0 = 0 ∧ SmallDivisorGame.grundy 2 1 = 1 ∧ SmallDivisorGame.grundy 2 2 = 0 ∧ SmallDivisorGame.grundy 2 3 = 1",
+      "statement_sha256": "ad98f41ea09d6900100678878ba8d58255f1c1992d1f2d0a3c653635fc9cc509"
+    },
+    {
+      "name": "SmallDivisorGame.isLosing_iff_grundy_eq_zero",
+      "statement": "∀ (r n : ℕ), SmallDivisorGame.IsLosing r n ↔ SmallDivisorGame.grundy r n = 0",
+      "statement_sha256": "fd3cf0e43b3bcad094cc6aea5fe6932d228d1284eb5b6ca2c40814512c50b802"
+    },
+    {
+      "name": "SmallDivisorGame.isLosing_iff_parity",
+      "statement": "∀ (r n : ℕ), 2 ≤ r → (SmallDivisorGame.IsLosing r n ↔ n < 2 ^ r ∧ Even n ∨ 2 ^ r ≤ n ∧ Odd n)",
+      "statement_sha256": "d94e89e02718d33ff8ff83cfdff9a19250642e338c60ac066bbf2f59b1fe4516"
+    }
+  ]
+}

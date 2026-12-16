@@ -1,0 +1,271 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sprague-Grundy Formula for the Small-Divisor Subtraction Game (r >= 2)"
+  description: >-
+    Fix an integer r >= 2. In the one-heap normal-play impartial small-divisor
+    subtraction game, a legal move removes a divisor d of n with 1 <= d and
+    d^r <= n (for r = 2, d <= sqrt(n)). We prove in pure-kernel Lean 4 +
+    Mathlib (zero sorry in the proved library, zero native_decide, standard
+    axioms only) 2 general value theorems and 2 corollaries plus 2 supporting
+    propositions (6 of 6 compared theorems; 14 of 14 tracked normal-play
+    statements in the companion paper including supporting lemmas, with
+    supplementary remarks outside the Lean denominator): g_r(n) = min(v_2(n),
+    floor(log_{2^r} n) + 1) for all r >= 2 and n >= 2^r, g_r(n) = n mod 2 for
+    n < 2^r, the complete P-position classification (even below 2^r, odd from
+    2^r on), the r = 2 specialization for n >= 4 (plus small values
+    g_2(0..3) = 0, 1, 0, 1), and the normal-play equivalence IsLosing r n iff
+    grundy r n = 0. No human mathematician has yet refereed the proof.
+    https://mathdiscoveries.org/results/small-divisor-subtraction-game-g-n-min-v-2-n-flo
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["91A46", "11A05"]
+
+sources:
+  - title: "Small-Divisor Subtraction Game: g_r(n) = min(v_2(n), floor(log_{2^r} n) + 1)"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/small-divisor-subtraction-game-g-n-min-v-2-n-flo"
+    type: paper
+    location: "https://mathdiscoveries.org/results/small-divisor-subtraction-game-g-n-min-v-2-n-flo"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Companion research finding formalized in pure-kernel Lean 4 + Mathlib
+      establishing 2 general value theorems, 2 corollaries (including the
+      r = 2 specialization), and 2 supporting propositions (6 of 6 compared
+      theorems; 14 of 14 tracked normal-play statements in the companion paper
+      with supplementary remarks outside the Lean denominator) for every
+      exponent r >= 2. The companion prior-work search log is published in the
+      companion archive. Generated and checked by AI systems. No human
+      mathematician has yet refereed the proof.
+  - title: "Part I. Impartial Combinatorial Games"
+    authors:
+      - "Thomas S. Ferguson"
+    id: "https://www.inf.ufsc.br/~joao.dovicchi/pos-ed/pos/games/comb.pdf"
+    type: other
+    location: "https://www.inf.ufsc.br/~joao.dovicchi/pos-ed/pos/games/comb.pdf (undated course notes)"
+    relationship: background
+    note: >-
+      Read depth: logged Google Scholar search-result excerpt only; full PDF
+      not retrieved directly. Poses an exercise with the uncapped one-heap
+      divisor-removal rule (removing c from a pile of n chips iff c divides n,
+      including 1 and n, with no d^r <= n or sqrt(n) cap); cited solely for
+      provenance of the uncapped game rule, distinct from the valuation
+      formula g_1(n) = v_2(n) + 1 attributed to Iannucci and Larsson
+      (arXiv:2101.07608, Theorem 2).
+  - title: "Game values of arithmetic functions"
+    authors:
+      - "Douglas E. Iannucci"
+      - "Urban Larsson"
+    id: "arXiv:2101.07608"
+    type: paper
+    location: "https://arxiv.org/abs/2101.07608"
+    relationship: background
+    note: >-
+      Theorem 2 (saliquot, subtract any divisor of n) gives Sprague-Grundy
+      value v_2(n) + 1, the r = 1 case of this game; that case is outside
+      Challenge.lean.
+  - title: "Über mathematische Kampfspiele"
+    authors:
+      - "Roland Sprague"
+    id: "zbl:0013.29004"
+    type: paper
+    location: "https://zbmath.org/?q=an:0013.29004"
+    relationship: background
+    note: >-
+      Tohoku Math. J. 41 (1935/36) 438-444; origin of the Sprague-Grundy
+      theory of impartial games (general background, read through its zbMATH
+      and JFM reviews).
+  - title: "Two games on arithmetic functions: SALIQUANT and NONTOTIENT"
+    authors:
+      - "P. Ellis"
+      - "J. Shi"
+      - "T. A. Thanatipanonda"
+      - "A. Tu"
+    id: "doi:10.47443/dml.2023.154"
+    type: paper
+    location: "https://doi.org/10.47443/dml.2023.154"
+    relationship: background
+    note: >-
+      Discrete Math. Lett. 12 (2023) 209-216 (arXiv:2309.01231). Saliquant
+      subtracts a non-divisor, the complementary move set. Full text of arXiv
+      v1 read; journal version not read. Theorem 3.1 gives
+      SG((2a+1)2^b) = (2a+1)2^(b-1) - (d+1)/2 for some divisor d of 2a+1
+      (a >= 0, b >= 1) and Corollary 3.2 gives two-sided bounds; not a full
+      determination of the values, and not the game in this package.
+  - title: "Sprague-Grundy Functions for Certain Infinite Acyclic Graphs"
+    authors:
+      - "A. Meyerowitz"
+    id: "doi:10.1007/978-3-031-52969-6_33"
+    type: paper
+    location: "https://doi.org/10.1007/978-3-031-52969-6_33"
+    relationship: background
+    note: >-
+      Combinatorics, Graph Theory and Computing (SEICCGTC 2021), Springer
+      Proc. Math. Stat. 448, Springer, Cham (2024) 393-402. Full text read in
+      the NSF Public Access Repository copy
+      https://par.nsf.gov/servlets/purl/10573267. Claim 3: in SAD (subtract a
+      proper divisor) the Sprague-Grundy value is v_2(n); Section 3 states
+      this is not new and cites Iannucci and Larsson; SAD is saliquot without
+      the move to 0. No size limit on the divisor, so it does not determine
+      the values of the d^r <= n game.
+  - title: "Sprague-Grundy value for common divisor Nim"
+    authors:
+      - "R. Nohagi"
+    id: "arXiv:2312.05466"
+    type: paper
+    location: "https://arxiv.org/abs/2312.05466"
+    relationship: background
+    note: >-
+      Multi-heap common-divisor game; read at abstract level in the companion
+      prior-work search log.
+  - title: "Removing m from m-pile Divisor Nim"
+    authors:
+      - "S. Tyagi"
+    id: "arXiv:2610.06925"
+    type: paper
+    location: "https://arxiv.org/abs/2610.06925"
+    relationship: background
+    note: >-
+      Multi-heap Divisor Nim (full arXiv text read); with one heap the game
+      is plain Nim, so it does not cover the single-heap capped-divisor game.
+  - title: "Combinatorial Game Theory"
+    authors:
+      - "Aaron N. Siegel"
+    id: "doi:10.1090/gsm/146"
+    type: book
+    location: "https://doi.org/10.1090/gsm/146"
+    relationship: background
+    note: >-
+      Graduate Studies in Mathematics 146, AMS (2013); subtraction games
+      (general background; text not read in full).
+  - title: "On tame, pet, domestic, and miserable impartial games"
+    authors:
+      - "Vladimir Gurvich"
+      - "Nhan Bao Ho"
+    id: "doi:10.1016/j.dam.2017.12.006"
+    type: paper
+    location: "https://doi.org/10.1016/j.dam.2017.12.006"
+    relationship: background
+    note: >-
+      Discrete Applied Mathematics 243 (2018), 54-72 (Zbl 1391.91061;
+      arXiv:1508.06343v3, https://arxiv.org/abs/1508.06343). Full text of
+      arXiv:1508.06343v3 read directly; journal version not read; bibliographic
+      metadata verified via Crossref and zbMATH. Background for the
+      supplementary misere-sum remark outside Challenge.lean: Definition 1
+      defines tame games (only (0,1), (1,0), and (k,k) positions) and swap
+      positions, and Theorem 10 proves that the disjunctive sum of tame games
+      is tame and characterizes its swap and (1,0) positions.
+
+status:
+  scope: >-
+    Proved unconditionally in Lean 4 + Mathlib (v4.35.0) with standard axioms
+    only (zero sorry in Solution.lean and the SmallDivisorGame library while
+    Challenge.lean holds 6 intentional Palomar Comparator sorry placeholders,
+    zero native_decide). All 6 of 6 compared theorems in Challenge.lean (2
+    general value theorems, 2 corollaries including the r = 2 specialization,
+    and 2 supporting propositions; 14 of 14 tracked normal-play statements in
+    the companion paper, with supplementary remarks outside the Lean
+    denominator) are proved in Solution.lean and backed by
+    SmallDivisorGame/*.lean and SmallDivisorGame/Verify.lean (22 explicitly
+    listed library theorems, excluding the 27 Sanity.lean declarations). Scope
+    boundaries (r = 1 exclusion, single-heap focus, supplementary remarks
+    outside Lean, prior-work status) are documented in
+    SmallDivisorGame/BARRIERS.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with Lean 4.35.0 kernel checking (lake build and SmallDivisorGame/Verify.lean on Solution.lean and the proved library, while Challenge.lean holds Palomar Comparator sorry placeholders; mechanical Palomar Comparator verification runs in the Palomar submission pipeline after submission); proof-builder model versions and raw prompt/session transcripts are unrecorded in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine and cloud build VM"
+      prompting_notes: "Statement-first pure-kernel Lean 4.35 + Mathlib formalization; raw prompt transcripts and session logs are not archived in this repository."
+    - method: agent
+      models: []
+      framework: "AI systems (statement-fidelity audit)"
+      tool_setup: "Statement-fidelity back-translation and claim-alignment check of the kernel-extracted theorem statements against the informal claims recorded in SmallDivisorGame/fidelity.json; raw prompt/session transcripts are unrecorded in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statement-fidelity back-translation and claim-alignment review of all 6 compared theorems and 6 footguns recorded in the companion archive. No human mathematician has yet refereed the proof."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author handled problem selection, workflow operation, and release curation without manually authoring or refereeing the proofs; AI systems handled Lean 4 formalization and statement-fidelity checking, while the Lean 4.35.0 kernel (via lake build and SmallDivisorGame/Verify.lean) performed mechanical proof checking (with Palomar Comparator verification running in the Palomar submission pipeline after submission). Proof-builder model versions and raw prompt/session transcripts are unrecorded in this archive. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the 6 compared theorems (2 general value theorems, 2 corollaries including the r = 2 specialization, and 2 supporting propositions; 14 of 14 tracked normal-play statements in the companion paper). Supplementary remarks (the uncapped r = 1 case, odd-divisor variant, and misere remarks) and multi-heap disjunctive sums remain outside Challenge.lean and the Lean denominator (see SmallDivisorGame/BARRIERS.md)."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: >-
+    An automated statement-fidelity assessment examined all 6 compared formal
+    theorem statements, all 7 trusted definitions, and all 27 Sanity.lean
+    declarations (13 hypothesis-satisfiability witnesses and 14 calibration
+    tests), mapping and comparing the formal statements against the companion
+    informal mathematical statements as documented in the pinned records
+    (SmallDivisorGame/fidelity.json). Mechanically, the Lean 4.35.0 kernel
+    (lake build and SmallDivisorGame/Verify.lean covering the 22 explicitly
+    listed library theorems, excluding the 27 Sanity.lean declarations)
+    verifies zero sorry in Solution.lean and the proved library
+    (while Challenge.lean intentionally holds 6 Palomar Comparator sorry
+    placeholders), zero native_decide, and standard axioms only. Mechanical
+    Palomar Comparator verification and automated editorial review run in the
+    Palomar submission pipeline after submission. No human mathematician has
+    yet refereed the proof.
+
+alignment:
+  namespace: "SmallDivisorGame"
+  statements:
+    - source: "Claim 1: r = 2 Sprague-Grundy formula for n >= 4"
+      lean: "SmallDivisorGame.grundy_r2_eq"
+      module: "Challenge"
+      status: proved
+      note: "For every n >= 4, grundy 2 n = min (padicValNat 2 n) (Nat.log 4 n + 1)."
+    - source: "Claim 2: r = 2 small-value calibration"
+      lean: "SmallDivisorGame.grundy_small_values_r2"
+      module: "Challenge"
+      status: proved
+      note: "Exact base values grundy 2 0 = 0, grundy 2 1 = 1, grundy 2 2 = 0, and grundy 2 3 = 1."
+    - source: "Claim 3: general r >= 2 Sprague-Grundy formula for n >= 2^r"
+      lean: "SmallDivisorGame.grundy_eq_min_padic_log"
+      module: "Challenge"
+      status: proved
+      note: "For every r >= 2 and every n >= 2^r, grundy r n = min (padicValNat 2 n) (Nat.log (2 ^ r) n + 1)."
+    - source: "Claim 4: initial-segment parity formula for n < 2^r"
+      lean: "SmallDivisorGame.grundy_eq_mod_two_of_lt"
+      module: "Challenge"
+      status: proved
+      note: "For every r >= 2 and every n < 2^r, grundy r n = n % 2."
+    - source: "Claim 5: normal-play Sprague-Grundy equivalence"
+      lean: "SmallDivisorGame.isLosing_iff_grundy_eq_zero"
+      module: "Challenge"
+      status: proved
+      note: "For every r and every n, IsLosing r n holds if and only if grundy r n = 0."
+    - source: "Claim 6: complete P-position parity classification for r >= 2"
+      lean: "SmallDivisorGame.isLosing_iff_parity"
+      module: "Challenge"
+      status: proved
+      note: "For every r >= 2 and every n, IsLosing r n holds if and only if (n < 2^r and Even n) or (2^r <= n and Odd n)."
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib (v4.35.0). Classical combinatorial game theory
+  background references (not read in full; read depths are listed in the companion paper):
+  R. P. Sprague (1935-1936), P. M. Grundy (1939), E. R. Berlekamp, J. H.
+  Conway, and R. K. Guy (2001-2004), and A. N. Siegel (2013).
