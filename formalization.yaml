@@ -54,12 +54,11 @@ sources:
     location: "https://www.inf.ufsc.br/~joao.dovicchi/pos-ed/pos/games/comb.pdf (undated course notes)"
     relationship: background
     note: >-
-      Read depth: logged Google Scholar search-result excerpt only; full PDF
-      not retrieved directly. Poses an exercise with the uncapped one-heap
-      divisor-removal rule (removing c from a pile of n chips iff c divides n,
-      including 1 and n, with no d^r <= n or sqrt(n) cap); cited solely for
-      provenance of the uncapped game rule, distinct from the valuation
-      formula g_1(n) = v_2(n) + 1 attributed to Iannucci and Larsson
+      Read directly on 2026-12-16, Section 3.5, Exercise 4(a,b), PDF page 19.
+      Part (a) allows all positive divisors and ends at 0. Part (b) allows
+      only proper divisors on positive heaps and ends at 1. Neither rule
+      imposes the power cutoff. The exercise asks for the values. The
+      unrestricted value formula is given by Iannucci and Larsson
       (arXiv:2101.07608, Theorem 2).
   - title: "Game values of arithmetic functions"
     authors:
