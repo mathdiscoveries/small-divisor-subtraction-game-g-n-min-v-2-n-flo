@@ -40,8 +40,21 @@ All 6 theorem specifications in `Challenge.lean` (`comparator.json`) are proved 
 | `SmallDivisorGame/Mex.lean` | Elementary characterization of `mex` (`mex_not_mem`, `lt_mex_mem`, `mex_eq_of_forall_lt_of_not_mem`, `mex_eq_zero_iff`) |
 | `SmallDivisorGame/Grundy.lean` | Strong-induction proof of the 2 general `r ≥ 2` Sprague–Grundy theorems, 2 corollaries (`r = 2` specialization and P-position classification), and supporting propositions/lemmas |
 | `SmallDivisorGame/Verify.lean` | `#print axioms` audit across the 22 explicitly listed library theorems (excluding the 27 `Sanity.lean` declarations) |
-| `SmallDivisorGame/Sanity.lean` | 27 sanity theorems (`13 + 14 = 27`): 13 hypothesis-satisfiability witnesses (4 of the 6 compared theorems + 9 supporting lemmas) plus 14 calibration tests (7 affirmative and 7 negative) covering all 7 `Challenge.lean` definitions |
+| `SmallDivisorGame/Sanity.lean` | 27 checked declarations. The 13 witnesses cover 5 of the 6 compared results and 8 additional lemmas. The 14 calibration tests check one positive and one negative example for each of the 7 definitions in `Challenge.lean`. |
 | `SmallDivisorGame/BARRIERS.md` | Explicit scope boundaries (`r = 1` exclusion, single-heap scope, supplementary remarks outside Lean, prior-work search and referee status) |
+
+### Which statements have witnesses?
+
+The 4 main results have explicit hypotheses. The first group in
+`Sanity.lean` supplies an example satisfying the hypotheses of each.
+The second group covers 9 supporting statements. It includes Proposition 8
+(`isLosing_iff_grundy_eq_zero`), which is also compared, along with the
+8 lemmas outside the comparison. Proposition 8 has two natural-number
+parameters and no extra hypothesis. Its witness supplies those parameters.
+
+That accounts for all 13 witnesses. The remaining result, Proposition 9
+(`grundy_small_values_r2`), is a closed computation with no parameters
+or hypotheses. These are the same 14 tracked statements counted above.
 
 ## Reproducing the Build, Axiom Audit, Sanity Checks, and Comparator
 
@@ -72,7 +85,7 @@ The game with the rule `d^r ≤ n` (`r ≥ 2`) and the formula `min(v_2(n), ⌊l
 - **R. Nohagi**, *"Sprague–Grundy value for common divisor Nim"* (`arXiv:2312.05466`) — read at abstract level. A multi-heap common-divisor game.
 - **S. Tyagi**, *"Removing m from m-pile Divisor Nim"* (`arXiv:2610.06925`) — full arXiv text read. Multi-heap Divisor Nim; with one heap it is plain Nim.
 - **Aaron N. Siegel**, *Combinatorial Game Theory* (`doi:10.1090/gsm/146`, AMS GSM 146, 2013) — subtraction games (general background; text not read in full).
-- **Vladimir Gurvich and Nhan Bao Ho**, *"On tame, pet, domestic, and miserable impartial games"* (`doi:10.1016/j.dam.2017.12.006`, *Discrete Applied Mathematics* 243 (2018), 54–72; `Zbl 1391.91061`; `arXiv:1508.06343v3`, <https://arxiv.org/abs/1508.06343>) — full text of arXiv v3 read directly; journal version not read. Background for the supplementary misère-sum remark outside `Challenge.lean` (Definition 1 defines tame games and swap positions; Theorem 10 proves that the disjunctive sum of tame games is tame and characterizes its swap and `(1,0)` positions).
+- **Vladimir Gurvich and Nhan Bao Ho**, *"On tame, pet, domestic, and miserable impartial games"* (`doi:10.1016/j.dam.2017.12.006`, *Discrete Applied Mathematics* 243 (2018), 54–72; `Zbl 1391.91061`; `arXiv:1508.06343v3`, <https://arxiv.org/abs/1508.06343>) — full text of arXiv v3 read directly; journal version not read. Background for the supplementary misère-sum remark in the companion paper, outside `Challenge.lean`. Section 2 introduces swap positions just before Definition 1, which defines tame games. Theorem 10 describes the sum of two tame games. Corollary 1 gives the rule for finite sums.
 - **R. Sprague** (1935–36), **P. M. Grundy** (1939), and **E. R. Berlekamp, J. H. Conway and R. K. Guy** (2001–2004) — classical background, listed in `formalization.yaml` sources and acknowledgements.
 
 ## Verification & Scope Notes

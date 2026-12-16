@@ -159,10 +159,10 @@ sources:
       arXiv:1508.06343v3, https://arxiv.org/abs/1508.06343). Full text of
       arXiv:1508.06343v3 read directly; journal version not read; bibliographic
       metadata verified via Crossref and zbMATH. Background for the
-      supplementary misere-sum remark outside Challenge.lean: Definition 1
-      defines tame games (only (0,1), (1,0), and (k,k) positions) and swap
-      positions, and Theorem 10 proves that the disjunctive sum of tame games
-      is tame and characterizes its swap and (1,0) positions.
+      supplementary misere-sum remark outside Challenge.lean. Section 2
+      introduces swap positions immediately before Definition 1, which
+      defines tame games. Theorem 10 treats a sum of two tame games.
+      Corollary 1 gives the rule for finite sums.
 
 status:
   scope: >-
