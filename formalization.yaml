@@ -202,7 +202,7 @@ automation:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Statement-fidelity back-translation and claim-alignment review of all 6 compared theorems and 6 footguns recorded in the companion archive. No human mathematician has yet refereed the proof."
+      prompting_notes: "The statement review compared all 6 theorem statements with their translations from Lean and checked 6 uses of natural number subtraction, remainders, logarithms and 2-adic valuations against their mathematical domains. No human mathematician has yet refereed the proof."
   spend_usd: "not tracked"
   notes: "Generated and checked by AI systems. Role split: the human author handled problem selection, workflow operation, and release curation without manually authoring or refereeing the proofs; AI systems handled Lean 4 formalization and statement-fidelity checking, while the Lean 4.35.0 kernel (via lake build and SmallDivisorGame/Verify.lean) performed mechanical proof checking (with Palomar Comparator verification running in the Palomar submission pipeline after submission). Raw prompts and session transcripts are outside this archive. No human mathematician has yet refereed the proof."
 
