@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0000-0001-6221-9014"
 license: Apache-2.0
 url: "https://mathdiscoveries.org/results/small-divisor-subtraction-game-g-n-min-v-2-n-flo"
+repository-code: "https://github.com/mathdiscoveries/small-divisor-subtraction-game-g-n-min-v-2-n-flo"
 abstract: >-
   Pure-kernel Lean 4 + Mathlib formalization (zero sorry in Solution.lean and
   the proved library while Challenge.lean intentionally holds 6 Palomar
