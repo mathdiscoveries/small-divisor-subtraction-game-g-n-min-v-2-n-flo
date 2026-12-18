@@ -32,9 +32,9 @@ sources:
   - title: "Small-Divisor Subtraction Game: g_r(n) = min(v_2(n), floor(log_{2^r} n) + 1)"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/small-divisor-subtraction-game-g-n-min-v-2-n-flo"
+    id: "https://doi.org/10.5281/zenodo.25366949"
     type: paper
-    location: "https://mathdiscoveries.org/results/small-divisor-subtraction-game-g-n-min-v-2-n-flo"
+    location: "https://doi.org/10.5281/zenodo.25366949"
     relationship: formalizes
     author_endorsement: participated
     note: >-
@@ -46,6 +46,7 @@ sources:
       exponent r >= 2. The companion prior-work search log is published in the
       companion archive. Generated and checked by AI systems. No human
       mathematician has yet refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/small-divisor-subtraction-game-g-n-min-v-2-n-flo.
   - title: "Part I. Impartial Combinatorial Games"
     authors:
       - "Thomas S. Ferguson"
