@@ -1,0 +1,493 @@
+{
+  "checks": [
+    {
+      "detail": "True\n",
+      "name": "witness_box_prints_true",
+      "ok": true
+    },
+    {
+      "detail": "262141 agree",
+      "name": "formula_r2",
+      "ok": true
+    },
+    {
+      "detail": "n < 2^2",
+      "name": "parity_below_r2",
+      "ok": true
+    },
+    {
+      "detail": "r=2",
+      "name": "p_positions_r2",
+      "ok": true
+    },
+    {
+      "detail": "g(4) = 2",
+      "name": "value_at_2r_r2",
+      "ok": true
+    },
+    {
+      "detail": "262137 agree",
+      "name": "formula_r3",
+      "ok": true
+    },
+    {
+      "detail": "n < 2^3",
+      "name": "parity_below_r3",
+      "ok": true
+    },
+    {
+      "detail": "r=3",
+      "name": "p_positions_r3",
+      "ok": true
+    },
+    {
+      "detail": "g(8) = 2",
+      "name": "value_at_2r_r3",
+      "ok": true
+    },
+    {
+      "detail": "262129 agree",
+      "name": "formula_r4",
+      "ok": true
+    },
+    {
+      "detail": "n < 2^4",
+      "name": "parity_below_r4",
+      "ok": true
+    },
+    {
+      "detail": "r=4",
+      "name": "p_positions_r4",
+      "ok": true
+    },
+    {
+      "detail": "g(16) = 2",
+      "name": "value_at_2r_r4",
+      "ok": true
+    },
+    {
+      "detail": "262113 agree",
+      "name": "formula_r5",
+      "ok": true
+    },
+    {
+      "detail": "n < 2^5",
+      "name": "parity_below_r5",
+      "ok": true
+    },
+    {
+      "detail": "r=5",
+      "name": "p_positions_r5",
+      "ok": true
+    },
+    {
+      "detail": "g(32) = 2",
+      "name": "value_at_2r_r5",
+      "ok": true
+    },
+    {
+      "detail": "every position in range checked",
+      "name": "positions_total",
+      "ok": true
+    },
+    {
+      "detail": "g_2 first reaches k >= 2 at n = 4^(k-1)",
+      "name": "r2_first_occurrence",
+      "ok": true
+    },
+    {
+      "detail": "[0, 1, 0, 1]",
+      "name": "r2_small_values",
+      "ok": true
+    },
+    {
+      "detail": "top=10",
+      "name": "r2_max_formula",
+      "ok": true
+    },
+    {
+      "detail": "even heaps with g_2 = 0 are exactly 0 and 2",
+      "name": "r2_zero_even_heaps",
+      "ok": true
+    },
+    {
+      "detail": "odd heaps with g_2 != 0 are exactly 1 and 3",
+      "name": "r2_nonzero_odd_heaps",
+      "ok": true
+    },
+    {
+      "detail": "220787 legal moves",
+      "name": "lemmas_all_moves",
+      "ok": true
+    },
+    {
+      "detail": "g_1(n) = v_2(n) + 1",
+      "name": "ruler_r1",
+      "ok": true
+    },
+    {
+      "detail": "r=2",
+      "name": "win_lose_r2",
+      "ok": true
+    },
+    {
+      "detail": "r=3",
+      "name": "win_lose_r3",
+      "ok": true
+    },
+    {
+      "detail": "r=4",
+      "name": "win_lose_r4",
+      "ok": true
+    },
+    {
+      "detail": "r=5",
+      "name": "win_lose_r5",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "lemma_n_max",
+      "note": "input_param: lemma checks n <= this",
+      "raw": "16384"
+    },
+    {
+      "key": "log2_n_max",
+      "note": "input_param: n_max = 2^LOG2_N",
+      "raw": "18"
+    },
+    {
+      "key": "r_max",
+      "note": "input_param: largest exponent r checked",
+      "raw": "5"
+    },
+    {
+      "key": "r_min",
+      "note": "input_param: smallest exponent r",
+      "raw": "2"
+    },
+    {
+      "key": "win_n_max",
+      "note": "input_param: direct win/lose recursion n <= this",
+      "raw": "4096"
+    },
+    {
+      "key": "witness_bound",
+      "note": "input_param: witness box checks 4 <= n < this bound",
+      "raw": "256"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "r2_profile": "0 & 0 & 131{,}072 \\\\\n1 & 1 & 65{,}537 \\\\\n2 & 4 & 32{,}769 \\\\\n3 & 16 & 16{,}386 \\\\\n4 & 64 & 8{,}196 \\\\\n5 & 256 & 4{,}104 \\\\\n6 & 1{,}024 & 2{,}064 \\\\\n7 & 4{,}096 & 1{,}056 \\\\\n8 & 16{,}384 & 576 \\\\\n9 & 65{,}536 & 384 \\\\\n10 & 262{,}144 & 1 \\\\"
+  },
+  "values": {
+    "all_claims": {
+      "auxiliary": false,
+      "key": "all_claims",
+      "note": "",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "lean_claims": {
+      "auxiliary": false,
+      "key": "lean_claims",
+      "note": "",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "lemma_moves": {
+      "auxiliary": false,
+      "key": "lemma_moves",
+      "note": "legal moves checked against lemmas",
+      "ratio": null,
+      "raw": "220787",
+      "tex": "220{,}787",
+      "word": "two hundred twenty thousand seven hundred eighty-seven"
+    },
+    "lemma_n_max": {
+      "auxiliary": false,
+      "key": "lemma_n_max",
+      "note": "input_param: lemma checks n <= this",
+      "ratio": null,
+      "raw": "16384",
+      "tex": "16{,}384",
+      "word": "sixteen thousand three hundred eighty-four"
+    },
+    "log2_n_max": {
+      "auxiliary": false,
+      "key": "log2_n_max",
+      "note": "input_param: n_max = 2^LOG2_N",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "main_claims": {
+      "auxiliary": false,
+      "key": "main_claims",
+      "note": "",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "main_lean": {
+      "auxiliary": false,
+      "key": "main_lean",
+      "note": "",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "n_max": {
+      "auxiliary": false,
+      "key": "n_max",
+      "note": "largest heap size checked",
+      "ratio": null,
+      "raw": "262144",
+      "tex": "262{,}144",
+      "word": "two hundred sixty-two thousand one hundred forty-four"
+    },
+    "positions_total": {
+      "auxiliary": false,
+      "key": "positions_total",
+      "note": "(r, n) pairs whose computed value matches Theorems 1 and 2",
+      "ratio": null,
+      "raw": "1048580",
+      "tex": "1{,}048{,}580",
+      "word": null
+    },
+    "r1_n_max": {
+      "auxiliary": false,
+      "key": "r1_n_max",
+      "note": "r = 1 contrast checked for n <= this",
+      "ratio": null,
+      "raw": "262144",
+      "tex": "262{,}144",
+      "word": "two hundred sixty-two thousand one hundred forty-four"
+    },
+    "r2_count_0": {
+      "auxiliary": false,
+      "key": "r2_count_0",
+      "note": "#n <= n_max with g_2(n) = 0",
+      "ratio": null,
+      "raw": "131072",
+      "tex": "131{,}072",
+      "word": "one hundred thirty-one thousand seventy-two"
+    },
+    "r2_count_1": {
+      "auxiliary": false,
+      "key": "r2_count_1",
+      "note": "#n <= n_max with g_2(n) = 1",
+      "ratio": null,
+      "raw": "65537",
+      "tex": "65{,}537",
+      "word": "sixty-five thousand five hundred thirty-seven"
+    },
+    "r2_count_10": {
+      "auxiliary": false,
+      "key": "r2_count_10",
+      "note": "#n <= n_max with g_2(n) = 10",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "r2_count_2": {
+      "auxiliary": false,
+      "key": "r2_count_2",
+      "note": "#n <= n_max with g_2(n) = 2",
+      "ratio": null,
+      "raw": "32769",
+      "tex": "32{,}769",
+      "word": "thirty-two thousand seven hundred sixty-nine"
+    },
+    "r2_count_3": {
+      "auxiliary": false,
+      "key": "r2_count_3",
+      "note": "#n <= n_max with g_2(n) = 3",
+      "ratio": null,
+      "raw": "16386",
+      "tex": "16{,}386",
+      "word": "sixteen thousand three hundred eighty-six"
+    },
+    "r2_count_4": {
+      "auxiliary": false,
+      "key": "r2_count_4",
+      "note": "#n <= n_max with g_2(n) = 4",
+      "ratio": null,
+      "raw": "8196",
+      "tex": "8196",
+      "word": "eight thousand one hundred ninety-six"
+    },
+    "r2_count_5": {
+      "auxiliary": false,
+      "key": "r2_count_5",
+      "note": "#n <= n_max with g_2(n) = 5",
+      "ratio": null,
+      "raw": "4104",
+      "tex": "4104",
+      "word": "four thousand one hundred four"
+    },
+    "r2_count_6": {
+      "auxiliary": false,
+      "key": "r2_count_6",
+      "note": "#n <= n_max with g_2(n) = 6",
+      "ratio": null,
+      "raw": "2064",
+      "tex": "2064",
+      "word": "two thousand sixty-four"
+    },
+    "r2_count_7": {
+      "auxiliary": false,
+      "key": "r2_count_7",
+      "note": "#n <= n_max with g_2(n) = 7",
+      "ratio": null,
+      "raw": "1056",
+      "tex": "1056",
+      "word": "one thousand fifty-six"
+    },
+    "r2_count_8": {
+      "auxiliary": false,
+      "key": "r2_count_8",
+      "note": "#n <= n_max with g_2(n) = 8",
+      "ratio": null,
+      "raw": "576",
+      "tex": "576",
+      "word": "five hundred seventy-six"
+    },
+    "r2_count_9": {
+      "auxiliary": false,
+      "key": "r2_count_9",
+      "note": "#n <= n_max with g_2(n) = 9",
+      "ratio": null,
+      "raw": "384",
+      "tex": "384",
+      "word": "three hundred eighty-four"
+    },
+    "r2_first_three": {
+      "auxiliary": false,
+      "key": "r2_first_three",
+      "note": "first n with g_2(n) = 3",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "r2_heaps": {
+      "auxiliary": false,
+      "key": "r2_heaps",
+      "note": "heaps 0 <= n <= n_max",
+      "ratio": null,
+      "raw": "262145",
+      "tex": "262{,}145",
+      "word": "two hundred sixty-two thousand one hundred forty-five"
+    },
+    "r2_max_value": {
+      "auxiliary": false,
+      "key": "r2_max_value",
+      "note": "largest g_2(n) for n <= n_max",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "r2_max_value_at": {
+      "auxiliary": false,
+      "key": "r2_max_value_at",
+      "note": "first n with that value",
+      "ratio": null,
+      "raw": "262144",
+      "tex": "262{,}144",
+      "word": "two hundred sixty-two thousand one hundred forty-four"
+    },
+    "r2_sqrt_cap": {
+      "auxiliary": false,
+      "key": "r2_sqrt_cap",
+      "note": "sqrt(n_max)",
+      "ratio": null,
+      "raw": "512",
+      "tex": "512",
+      "word": "five hundred twelve"
+    },
+    "r2_zero_odd": {
+      "auxiliary": false,
+      "key": "r2_zero_odd",
+      "note": "odd n <= n_max with g_2(n) = 0",
+      "ratio": null,
+      "raw": "131070",
+      "tex": "131{,}070",
+      "word": "one hundred thirty-one thousand seventy"
+    },
+    "r_count": {
+      "auxiliary": false,
+      "key": "r_count",
+      "note": "number of exponents checked",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "r_max": {
+      "auxiliary": false,
+      "key": "r_max",
+      "note": "input_param: largest exponent r checked",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "r_min": {
+      "auxiliary": false,
+      "key": "r_min",
+      "note": "input_param: smallest exponent r",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "support_claims": {
+      "auxiliary": false,
+      "key": "support_claims",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "win_n_max": {
+      "auxiliary": false,
+      "key": "win_n_max",
+      "note": "input_param: direct win/lose recursion n <= this",
+      "ratio": null,
+      "raw": "4096",
+      "tex": "4096",
+      "word": "four thousand ninety-six"
+    },
+    "witness_bound": {
+      "auxiliary": false,
+      "key": "witness_bound",
+      "note": "input_param: witness box checks 4 <= n < this bound",
+      "ratio": null,
+      "raw": "256",
+      "tex": "256",
+      "word": "two hundred fifty-six"
+    },
+    "witness_g16": {
+      "auxiliary": false,
+      "key": "witness_g16",
+      "note": "g_2(16) from the witness function",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    }
+  }
+}

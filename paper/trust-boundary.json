@@ -1,0 +1,594 @@
+{
+  "schema_version": 2,
+  "paper_title": "Small-divisor subtraction game: g(n) = min(v_2(n), floor(log_4 n) + 1) (THEOREM)",
+  "human_referee_status": "pending",
+  "lean": {
+    "enabled": true,
+    "leandir": "lean",
+    "target": "SmallDivisorGame",
+    "root_module": "SmallDivisorGame.Verify",
+    "verify_file": "SmallDivisorGame/Verify.lean",
+    "axioms_out": "SmallDivisorGame/axioms.out",
+    "receipt_json": "SmallDivisorGame/receipt.json",
+    "allow_native_decide": false,
+    "allow_partial_in_helpers": false,
+    "require_full_verify_coverage": true,
+    "closure_hashes": {
+      "SmallDivisorGame.lean": "e00a479198d836449b63f8625246ba05e4d35a5dc339cfc9208c25976520cf42",
+      "SmallDivisorGame/Defs.lean": "6885241551b7e897bd8bcb1524c069fac35326f4bdaa423c6a1afa95b264c90a",
+      "SmallDivisorGame/Grundy.lean": "12f5b43c16a0b3fed67c7b9df92c38b10eebd0c00e582fd1bc669a0974172ec0",
+      "SmallDivisorGame/Mex.lean": "57d8ef7930eb62240b20d8ca5518184e7cf9f11b7268c8d5a1804fb576db58fd",
+      "SmallDivisorGame/Verify.lean": "6984c89c5ecd12c8f24c4933b7f33f1d86f5e4d2850f838d2fd439df33b58a7d"
+    },
+    "closure_code_signatures": {
+      "SmallDivisorGame.lean": {
+        "code_sha256": "267ff4a3bed97825a848389dde89e094c371d379a838e79ba1c603cf2905b4c2",
+        "code_lines": 4,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SmallDivisorGame/Defs.lean": {
+        "code_sha256": "eaab2ad23731f4d7e654853c1e46ed6eba93098361c5d573640c123b4f51c327",
+        "code_lines": 33,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            21,
+            false,
+            "decl_doc"
+          ],
+          [
+            23,
+            false,
+            "decl_doc"
+          ],
+          [
+            31,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SmallDivisorGame/Grundy.lean": {
+        "code_sha256": "73f70f2873ecd4e6c476712f7a29db063abd88d4876da3443a32c0ff6d546f2a",
+        "code_lines": 506,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SmallDivisorGame/Mex.lean": {
+        "code_sha256": "23f14255f77536d6ea276963e1d090761359d2ca1df758024366a703099bdba3",
+        "code_lines": 100,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SmallDivisorGame/Verify.lean": {
+        "code_sha256": "a7f9d94b4b6a568353b97696b69fd779e8e6392a8f586f1e7d93027e3f1071a2",
+        "code_lines": 24,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      }
+    },
+    "config_hashes": {
+      "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "lake-manifest.json": "a95f953f308824fdb109d457d6eae5e454e57bfa2f10199b70f8e4daf4d3106f",
+      "lakefile_stanzas": "92e22e005e2458e4433666f548943ef0c1d8cc92e03ce20e2efef7c43d4bd267"
+    },
+    "snapshot_json": "trust-snapshot.json"
+  },
+  "core_definitions": [
+    {
+      "name": "SmallDivisorGame.mexAux",
+      "role": "core",
+      "prose_ref": "Minimum excluded value (Section 2)",
+      "note": "Fuelled search for the least natural number >= m not in a list."
+    },
+    {
+      "name": "SmallDivisorGame.mex",
+      "role": "core",
+      "prose_ref": "Minimum excluded value (Section 2)",
+      "note": "mex(S), the least natural number not in the finite list S."
+    },
+    {
+      "name": "SmallDivisorGame.legalDivisors",
+      "role": "core",
+      "prose_ref": "The game (Section 2)",
+      "note": "The divisors d of n with 1 <= d and d^r <= n, increasing."
+    },
+    {
+      "name": "SmallDivisorGame.grundy",
+      "role": "core",
+      "prose_ref": "Sprague-Grundy value (Section 2)",
+      "note": "g_r(n) = mex of g_r(n - d) over the legal divisors d of n."
+    },
+    {
+      "name": "SmallDivisorGame.IsMove",
+      "role": "core",
+      "prose_ref": "The game (Section 2)",
+      "note": "n moves to m when m = n - d for a legal divisor d of n."
+    },
+    {
+      "name": "SmallDivisorGame.IsWinning",
+      "role": "core",
+      "prose_ref": "Normal play (Section 2)",
+      "note": "Some move reaches a position that is not winning."
+    },
+    {
+      "name": "SmallDivisorGame.IsLosing",
+      "role": "core",
+      "prose_ref": "Normal play (Section 2)",
+      "note": "Not winning (a P-position)."
+    }
+  ],
+  "sanity_witnesses": [],
+  "theorem_signatures": [
+    {
+      "claim_id": "thm_general",
+      "decl": "SmallDivisorGame.grundy_eq_min_padic_log",
+      "applicability": "instantiable",
+      "assumptions_plain": "r and n are natural numbers with 2 <= r and 2^r <= n.",
+      "witness_status": "verified",
+      "witness_decl": "SmallDivisorGame.grundy_eq_min_padic_log_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_initial",
+      "decl": "SmallDivisorGame.grundy_eq_mod_two_of_lt",
+      "applicability": "instantiable",
+      "assumptions_plain": "r and n are natural numbers with 2 <= r and n < 2^r.",
+      "witness_status": "verified",
+      "witness_decl": "SmallDivisorGame.grundy_eq_mod_two_of_lt_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_p_positions",
+      "decl": "SmallDivisorGame.isLosing_iff_parity",
+      "applicability": "instantiable",
+      "assumptions_plain": "r and n are natural numbers with 2 <= r.",
+      "witness_status": "verified",
+      "witness_decl": "SmallDivisorGame.isLosing_iff_parity_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_r2",
+      "decl": "SmallDivisorGame.grundy_r2_eq",
+      "applicability": "instantiable",
+      "assumptions_plain": "n is a natural number with 4 <= n.",
+      "witness_status": "verified",
+      "witness_decl": "SmallDivisorGame.grundy_r2_eq_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_mex_char",
+      "decl": "SmallDivisorGame.mex_eq_of_forall_lt_of_not_mem",
+      "applicability": "instantiable",
+      "assumptions_plain": "s is a finite list of natural numbers and k a natural number with every t < k in s and k not in s.",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": "",
+      "witness_status": "verified",
+      "witness_decl": "SmallDivisorGame.mex_eq_of_forall_lt_of_not_mem_nonvacuous"
+    },
+    {
+      "claim_id": "lem_recursion",
+      "decl": "SmallDivisorGame.grundy_eq_mex_map",
+      "applicability": "instantiable",
+      "assumptions_plain": "r and n are arbitrary natural numbers (r = 0 has the same legal divisors as r = 1); no further hypotheses.",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": "",
+      "witness_status": "verified",
+      "witness_decl": "SmallDivisorGame.grundy_eq_mex_map_nonvacuous"
+    },
+    {
+      "claim_id": "prop_sg",
+      "decl": "SmallDivisorGame.isLosing_iff_grundy_eq_zero",
+      "applicability": "instantiable",
+      "assumptions_plain": "r and n are arbitrary natural numbers (r = 0 has the same legal divisors as r = 1); no further hypotheses.",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": "",
+      "witness_status": "verified",
+      "witness_decl": "SmallDivisorGame.isLosing_iff_grundy_eq_zero_nonvacuous"
+    },
+    {
+      "claim_id": "prop_small_r2",
+      "decl": "SmallDivisorGame.grundy_small_values_r2",
+      "applicability": "unconditional",
+      "assumptions_plain": "None: a closed statement about r = 2 and the heaps 0, 1, 2, 3.",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_base",
+      "decl": "SmallDivisorGame.grundy_two_pow",
+      "applicability": "instantiable",
+      "assumptions_plain": "r is a natural number with 2 <= r.",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": "",
+      "witness_status": "verified",
+      "witness_decl": "SmallDivisorGame.grundy_two_pow_nonvacuous"
+    },
+    {
+      "claim_id": "lem_stay",
+      "decl": "SmallDivisorGame.sub_ge_two_pow_of_gt",
+      "applicability": "instantiable",
+      "assumptions_plain": "r, n, d are natural numbers with 2 <= r, 2^r < n, 1 <= d, d divides n and d^r <= n.",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": "",
+      "witness_status": "verified",
+      "witness_decl": "SmallDivisorGame.sub_ge_two_pow_of_gt_nonvacuous"
+    },
+    {
+      "claim_id": "lem_val_lt",
+      "decl": "SmallDivisorGame.padicValNat_two_sub_eq_of_lt",
+      "applicability": "instantiable",
+      "assumptions_plain": "n, d are natural numbers with 0 < d < n and v_2(d) < v_2(n).",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": "",
+      "witness_status": "verified",
+      "witness_decl": "SmallDivisorGame.padicValNat_two_sub_eq_of_lt_nonvacuous"
+    },
+    {
+      "claim_id": "lem_val_eq",
+      "decl": "SmallDivisorGame.padicValNat_two_sub_gt_of_eq",
+      "applicability": "instantiable",
+      "assumptions_plain": "n, d are natural numbers with 0 < d < n and v_2(d) = v_2(n).",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": "",
+      "witness_status": "verified",
+      "witness_decl": "SmallDivisorGame.padicValNat_two_sub_gt_of_eq_nonvacuous"
+    },
+    {
+      "claim_id": "lem_size",
+      "decl": "SmallDivisorGame.sub_ge_pow_log_of_eq_val",
+      "applicability": "instantiable",
+      "assumptions_plain": "r, n, d are natural numbers with 2 <= r, 2^r < n, 1 <= d, d divides n, d^r <= n and v_2(d) = v_2(n).",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": "",
+      "witness_status": "verified",
+      "witness_decl": "SmallDivisorGame.sub_ge_pow_log_of_eq_val_nonvacuous"
+    },
+    {
+      "claim_id": "lem_reach",
+      "decl": "SmallDivisorGame.sub_two_pow_ge_pow_pred",
+      "applicability": "instantiable",
+      "assumptions_plain": "r, n, t are natural numbers with 2 <= r, 1 <= t, t < v_2(n) and t <= floor(log_{2^r} n).",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": "",
+      "witness_status": "verified",
+      "witness_decl": "SmallDivisorGame.sub_two_pow_ge_pow_pred_nonvacuous"
+    }
+  ],
+  "type_trap_audit": [
+    {
+      "decl": "SmallDivisorGame.IsMove",
+      "trap": "nat_sub",
+      "operand_key": "- d",
+      "guarded_obligation": "d <= n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every legal d satisfies 1 <= d, d | n, and d^r <= n (and n = 0 has no legal divisors), so d <= n even when r = 0, and n - d is the ordinary difference."
+    },
+    {
+      "decl": "SmallDivisorGame.grundy",
+      "trap": "nat_sub",
+      "operand_key": "- d",
+      "guarded_obligation": "d <= n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every legal d satisfies 1 <= d, d | n, and d^r <= n (and n = 0 has no legal divisors), so d <= n even when r = 0, and n - d is the ordinary difference."
+    },
+    {
+      "decl": "SmallDivisorGame.grundy._proof_1",
+      "trap": "nat_sub",
+      "operand_key": "#2 - #1",
+      "guarded_obligation": "d <= n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "This is the decreasing_by obligation of grundy. Membership of d in legalDivisors r n gives d < n + 1 (from the range) and 1 <= d (from the filter), so d <= n, n - d is the ordinary difference, and omega closes n - d < n."
+    },
+    {
+      "decl": "SmallDivisorGame.grundy_eq_mex_map",
+      "trap": "nat_sub",
+      "operand_key": "- d",
+      "guarded_obligation": "d <= n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "d ranges over legalDivisors r n, so 1 <= d <= n and n - d is the ordinary difference."
+    },
+    {
+      "decl": "SmallDivisorGame.grundy_eq_mod_two_of_lt",
+      "trap": "nat_mod",
+      "operand_key": "% 2",
+      "guarded_obligation": "divisor 2 is nonzero",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "n % 2 is the remainder on division by the nonzero constant 2, which is n mod 2 in the paper."
+    },
+    {
+      "decl": "SmallDivisorGame.padicValNat_two_sub_eq_of_lt",
+      "trap": "nat_sub",
+      "operand_key": "- d",
+      "guarded_obligation": "d < n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The hypothesis d < n makes n - d the ordinary positive difference."
+    },
+    {
+      "decl": "SmallDivisorGame.padicValNat_two_sub_gt_of_eq",
+      "trap": "nat_sub",
+      "operand_key": "- d",
+      "guarded_obligation": "d < n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The hypothesis d < n makes n - d the ordinary positive difference."
+    },
+    {
+      "decl": "SmallDivisorGame.sub_ge_pow_log_of_eq_val",
+      "trap": "nat_sub",
+      "operand_key": "- d",
+      "guarded_obligation": "d <= n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The hypotheses 1 <= d, d | n and d^r <= n give d <= n, so n - d is the ordinary difference."
+    },
+    {
+      "decl": "SmallDivisorGame.sub_ge_two_pow_of_gt",
+      "trap": "nat_sub",
+      "operand_key": "- d",
+      "guarded_obligation": "d <= n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The hypotheses 1 <= d, d | n and d^r <= n give d <= n, so n - d is the ordinary difference."
+    },
+    {
+      "decl": "SmallDivisorGame.sub_two_pow_ge_pow_pred",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "1 <= t",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The hypothesis 1 <= t makes t - 1 the ordinary difference."
+    },
+    {
+      "decl": "SmallDivisorGame.sub_two_pow_ge_pow_pred",
+      "trap": "nat_sub",
+      "operand_key": "- 2 ^ t",
+      "guarded_obligation": "2^t <= n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Since t < v_2(n), 2^t divides n, and n > 0 because v_2(n) > 0; hence 2^t <= n and n - 2^t is the ordinary difference."
+    }
+  ],
+  "external_artifacts": [],
+  "claims": [
+    {
+      "id": "thm_general",
+      "tex_label": "thm:main",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every r >= 2 and n >= 2^r, g_r(n) = min(v_2(n), floor(log_{2^r} n) + 1).",
+      "tier": "lean_kernel",
+      "lean_decl": "SmallDivisorGame.grundy_eq_min_padic_log",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_initial",
+      "tex_label": "thm:initial",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every r >= 2 and n < 2^r, g_r(n) = n mod 2.",
+      "tier": "lean_kernel",
+      "lean_decl": "SmallDivisorGame.grundy_eq_mod_two_of_lt",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_p_positions",
+      "tex_label": "cor:p-positions",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For r >= 2, n is a losing position exactly when n < 2^r and n is even, or n >= 2^r and n is odd.",
+      "tier": "lean_kernel",
+      "lean_decl": "SmallDivisorGame.isLosing_iff_parity",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_r2",
+      "tex_label": "cor:r2",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For r = 2 and every n >= 4, g_2(n) = min(v_2(n), floor(log_4 n) + 1).",
+      "tier": "lean_kernel",
+      "lean_decl": "SmallDivisorGame.grundy_r2_eq",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_mex_char",
+      "tex_label": "lem:mex",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "If S contains every t < k and does not contain k, then mex(S) = k.",
+      "tier": "lean_kernel",
+      "lean_decl": "SmallDivisorGame.mex_eq_of_forall_lt_of_not_mem",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_recursion",
+      "tex_label": "lem:recursion",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For every r >= 0 and n >= 0, g_r(n) is the mex of g_r(n - d) over the legal divisors d of n.",
+      "tier": "lean_kernel",
+      "lean_decl": "SmallDivisorGame.grundy_eq_mex_map",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_sg",
+      "tex_label": "prop:sg",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For every r >= 0 and n >= 0, the heap n is losing exactly when its Sprague-Grundy value g_r(n) is zero.",
+      "tier": "lean_kernel",
+      "lean_decl": "SmallDivisorGame.isLosing_iff_grundy_eq_zero",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_small_r2",
+      "tex_label": "prop:small-r2",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "g_2(0) = 0, g_2(1) = 1, g_2(2) = 0 and g_2(3) = 1.",
+      "tier": "lean_kernel",
+      "lean_decl": "SmallDivisorGame.grundy_small_values_r2",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_base",
+      "tex_label": "lem:base",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For r >= 2, g_r(2^r) = 2.",
+      "tier": "lean_kernel",
+      "lean_decl": "SmallDivisorGame.grundy_two_pow",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_stay",
+      "tex_label": "lem:stay",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For r >= 2 and n > 2^r, every legal move from n lands at n - d >= 2^r.",
+      "tier": "lean_kernel",
+      "lean_decl": "SmallDivisorGame.sub_ge_two_pow_of_gt",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_val_lt",
+      "tex_label": "lem:val-lt",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "If 0 < d < n and v_2(d) < v_2(n), then v_2(n - d) = v_2(d).",
+      "tier": "lean_kernel",
+      "lean_decl": "SmallDivisorGame.padicValNat_two_sub_eq_of_lt",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_val_eq",
+      "tex_label": "lem:val-eq",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "If 0 < d < n and v_2(d) = v_2(n), then v_2(n - d) >= v_2(n) + 1.",
+      "tier": "lean_kernel",
+      "lean_decl": "SmallDivisorGame.padicValNat_two_sub_gt_of_eq",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_size",
+      "tex_label": "lem:size",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For r >= 2, n > 2^r and a legal d with v_2(d) = v_2(n), n - d >= (2^r)^{v_2(n)}.",
+      "tier": "lean_kernel",
+      "lean_decl": "SmallDivisorGame.sub_ge_pow_log_of_eq_val",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_reach",
+      "tex_label": "lem:reach",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For r >= 2 and 1 <= t < v_2(n) with t <= floor(log_{2^r} n), n - 2^t >= (2^r)^{t-1}.",
+      "tier": "lean_kernel",
+      "lean_decl": "SmallDivisorGame.sub_two_pow_ge_pow_pred",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    }
+  ]
+}
