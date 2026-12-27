@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "paper_title": "Small-divisor subtraction game: g(n) = min(v_2(n), floor(log_4 n) + 1) (THEOREM)",
+  "paper_title": "The Small-Divisor Subtraction Game: Sprague--Grundy Values as a Capped 2-Adic Valuation",
   "human_referee_status": "pending",
   "lean": {
     "enabled": true,
