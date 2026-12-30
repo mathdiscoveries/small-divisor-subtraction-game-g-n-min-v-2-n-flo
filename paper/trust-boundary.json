@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "paper_title": "The Small-Divisor Subtraction Game: Sprague--Grundy Values as a Capped 2-Adic Valuation",
+  "paper_title": "The small-divisor subtraction game",
   "human_referee_status": "pending",
   "lean": {
     "enabled": true,
